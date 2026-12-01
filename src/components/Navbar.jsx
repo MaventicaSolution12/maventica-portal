@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Menu, Search, X } from "lucide-react";
+import MaventicaLogo from "./MaventicaLogo";
 
 const NAV_LINKS = [
   { label: "SERVICES", href: "#services" },
@@ -16,13 +17,9 @@ export default function Navbar({ searchQuery = "", onSearchChange }) {
   return (
     <header className="sticky top-4 z-50 w-full px-4 sm:px-8 lg:px-14 pointer-events-none">
       <div className="max-w-[1320px] mx-auto bg-white text-slate-900 rounded-xl shadow-[0_14px_38px_rgba(0,0,0,0.4)] border border-slate-200/70 px-5 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4 pointer-events-auto">
-        {/* Left Brand Logo: Full Unclipped Image */}
-        <a href="#home" className="flex items-center shrink-0">
-          <img
-            src="/logo.png"
-            alt="Maventica Solutions"
-            className="h-11 sm:h-18 w-auto max-w-[180px] sm:max-w-[220px] object-contain mix-blend-multiply select-none block"
-          />
+        {/* Left Brand Logo */}
+        <a href="#home" className="flex items-center shrink-0 py-1">
+          <MaventicaLogo />
         </a>
 
         {/* Center Navigation Links */}
