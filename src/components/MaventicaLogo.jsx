@@ -1,4 +1,3 @@
-import React from "react";
 
 export default function MaventicaLogo({ className = "" }) {
   return (
@@ -8,7 +7,7 @@ export default function MaventicaLogo({ className = "" }) {
     >
       <svg
         viewBox="0 0 192 66"
-        className="h-9 sm:h-11 w-auto block"
+        className="h-9 sm:h-11 w-auto block overflow-visible"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
@@ -57,14 +56,15 @@ export default function MaventicaLogo({ className = "" }) {
         {/* Orange dot over 'i' */}
         <circle cx="145.2" cy="23.2" r="2.5" fill="#EC7A16" />
 
-        {/* Bottom line: — SOLUTIONS — */}
+        {/* Bottom line: — SOLUTIONS — with wider clearance */}
         <line
           x1="14"
           y1="57.5"
-          x2="63"
+          x2="54"
           y2="57.5"
           stroke="#94A3B8"
           strokeWidth="1.2"
+          strokeLinecap="round"
         />
         <text
           x="96"
@@ -74,17 +74,18 @@ export default function MaventicaLogo({ className = "" }) {
           fontFamily="Inter, Poppins, system-ui, -apple-system, sans-serif"
           fontSize="8.5"
           fontWeight="500"
-          letterSpacing="3.4"
+          letterSpacing="3"
         >
           SOLUTIONS
         </text>
         <line
-          x1="129"
+          x1="138"
           y1="57.5"
           x2="178"
           y2="57.5"
           stroke="#94A3B8"
           strokeWidth="1.2"
+          strokeLinecap="round"
         />
       </svg>
     </span>
