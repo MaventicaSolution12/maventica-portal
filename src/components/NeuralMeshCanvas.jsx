@@ -12,8 +12,8 @@ export default function NeuralMeshCanvas() {
     let time = 0;
     const pointer = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
 
-    const cols = 22;
-    const rows = 11;
+    const cols = 24;
+    const rows = 14;
     const nodes = [];
 
     for (let r = 0; r < rows; r++) {
@@ -41,6 +41,7 @@ export default function NeuralMeshCanvas() {
 
     const onMove = (e) => {
       const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       pointer.targetX = (e.clientX - rect.left) / rect.width;
       pointer.targetY = (e.clientY - rect.top) / rect.height;
     };
@@ -56,7 +57,7 @@ export default function NeuralMeshCanvas() {
       ctx.clearRect(0, 0, w, h);
 
       // Rich Orion-inspired Deep Navy + Royal Indigo + Subtle Orange Glow
-      const bg = ctx.createRadialGradient(w * 0.5, h * 0.52, 40, w * 0.5, h * 0.5, w * 0.78);
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.8);
       bg.addColorStop(0, "#102a63");
       bg.addColorStop(0.52, "#081738");
       bg.addColorStop(1, "#040b1c");
@@ -64,29 +65,32 @@ export default function NeuralMeshCanvas() {
       ctx.fillRect(0, 0, w, h);
 
       // Soft atmospheric light blobs
-      const glowLeft = ctx.createRadialGradient(w * 0.22, h * 0.58, 10, w * 0.22, h * 0.58, w * 0.32);
+      const glowLeft = ctx.createRadialGradient(w * 0.22, h * 0.55, 10, w * 0.22, h * 0.55, w * 0.35);
       glowLeft.addColorStop(0, "rgba(56, 189, 248, 0.16)");
       glowLeft.addColorStop(1, "rgba(56, 189, 248, 0)");
       ctx.fillStyle = glowLeft;
       ctx.fillRect(0, 0, w, h);
 
-      const glowRight = ctx.createRadialGradient(w * 0.78, h * 0.52, 10, w * 0.78, h * 0.52, w * 0.34);
+      const glowRight = ctx.createRadialGradient(w * 0.78, h * 0.5, 10, w * 0.78, h * 0.5, w * 0.36);
       glowRight.addColorStop(0, "rgba(249, 115, 22, 0.18)");
       glowRight.addColorStop(1, "rgba(249, 115, 22, 0)");
       ctx.fillStyle = glowRight;
       ctx.fillRect(0, 0, w, h);
 
       const px = (pointer.x - 0.5) * 28;
-      const py = (pointer.y - 0.5) * 18;
+      const py = (pointer.y - 0.5) * 22;
 
       const computed = nodes.map((n) => {
         const wave =
           Math.sin(n.baseX * 6 + time * 1.3 + n.phase) * n.amp +
           Math.cos(n.baseY * 5 - time * 1.1) * n.amp;
+        // Full-screen edge-to-edge coverage (top to bottom & left to right)
         const x = (n.baseX * 1.12 - 0.06) * w + Math.cos(time + n.phase) * 10 + px * (0.4 + n.baseY);
-        const y = (0.22 + n.baseY * 0.68 + wave) * h + py * (0.4 + n.baseX);
+        const y = (n.baseY * 1.08 - 0.04 + wave) * h + py * (0.4 + n.baseX);
         return { ...n, x, y };
       });
+
+      const maxDist = Math.max(w, h) * 0.11;
 
       // Draw mesh connections
       for (let i = 0; i < computed.length; i++) {
@@ -100,8 +104,8 @@ export default function NeuralMeshCanvas() {
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
 
-          if (dist < w * 0.11) {
-            const alpha = (1 - dist / (w * 0.11)) * 0.34;
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.36;
             ctx.strokeStyle =
               a.isOrange || b.isOrange
                 ? `rgba(251, 146, 60, ${alpha * 1.15})`
@@ -124,7 +128,7 @@ export default function NeuralMeshCanvas() {
       }
 
       // Subtle center dark vignette so white headline pops effortlessly
-      const centerScrim = ctx.createRadialGradient(w * 0.5, h * 0.44, 40, w * 0.5, h * 0.44, w * 0.48);
+      const centerScrim = ctx.createRadialGradient(w * 0.5, h * 0.48, 40, w * 0.5, h * 0.48, w * 0.48);
       centerScrim.addColorStop(0, "rgba(4, 11, 28, 0.62)");
       centerScrim.addColorStop(1, "rgba(4, 11, 28, 0)");
       ctx.fillStyle = centerScrim;
@@ -136,11 +140,17 @@ export default function NeuralMeshCanvas() {
     resize();
     render();
 
+    const observer = new ResizeObserver(resize);
+    if (canvas.parentElement) {
+      observer.observe(canvas.parentElement);
+    }
+
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", onMove);
 
     return () => {
       cancelAnimationFrame(animId);
+      observer.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
     };
@@ -149,7 +159,7 @@ export default function NeuralMeshCanvas() {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none"
+      className="absolute inset-0 w-full h-full pointer-events-none block"
     />
   );
 }

@@ -1,19 +1,15 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import NeuralMeshCanvas from "./NeuralMeshCanvas";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden min-h-[calc(100vh-5rem)] flex flex-col items-center justify-between px-6 sm:px-10 pt-16 pb-6 bg-[#040b1c]"
+      className="relative flex-1 w-full flex flex-col items-center justify-between px-6 sm:px-10 pt-8 pb-6"
     >
-      {/* Live Animated Neural Network Wave Canvas */}
-      <NeuralMeshCanvas />
-
       {/* Spacer for vertical optical balance */}
-      <div className="h-4" />
+      <div className="h-2" />
 
       {/* Centered Enterprise Headline + Circular Arrow CTA (Orion Style) */}
       <div className="relative z-10 max-w-5xl mx-auto text-center my-auto">
